@@ -1,98 +1,50 @@
-# FleetFlow
+# PRIYA-OS
 
+Ultra-premium futuristic cinematic portfolio built with Next.js.
 
-FleetFlow is a hackathon-ready fleet and logistics MVP built with **Node.js, Express, SQLite, and vanilla HTML/CSS/JavaScript**. It helps teams manage vehicles, drivers, and trips with practical business validation and cost tracking.
+## Run locally (Windows / macOS / Linux)
 
-
-## Features
-
-- Express backend with SQLite persistence
-- Automatic database setup on server start (`database.db`)
-- Vehicle management endpoint: `POST /addVehicle`
-- Driver management endpoint: `POST /addDriver`
-- Trip management endpoint: `POST /createTrip`
-
-- Trip completion endpoint: `POST /completeTrip`
-- Dashboard endpoint: `GET /dashboardStats`
-- Listing endpoints: `GET /vehicles`, `GET /drivers`, `GET /trips`
-
-- Validation rules:
-  - Blocks over-capacity cargo
-  - Blocks expired driver licenses
-  - Verifies vehicle and driver existence
-
-  - Prevents assigning a vehicle already in use
-- Status logic:
-  - Trip creation sets vehicle status to `In Use`
-  - Trip completion sets vehicle status to `Available`
-- Cost logic:
-  - Stores fuel cost and maintenance cost
-  - Auto-calculates operational cost = fuel + maintenance
-- Static frontend pages served from `public/`
-- Modern dark glassmorphism UI with responsive layout and visible data tables
-
-
-## Project Structure
-
-```text
-FleetFlow/
-├── server.js
-├── package.json
-├── database.db (auto created by server)
-├── public/
-│   ├── dashboard.html
-│   ├── vehicles.html
-│   ├── drivers.html
-│   └── trips.html
-└── README.md
-```
-
-## Installation
+1. Install dependencies:
 
 ```bash
 npm install
 ```
 
-## Run
+2. Start development server:
 
 ```bash
-npm install
-node server.js
+npm run dev
 ```
 
-Then open:
+3. Open:
 
+- http://localhost:3000
 
-- `http://localhost:3000/dashboard.html`
+## If you see `'next' is not recognized`
 
-- `http://localhost:3000/vehicles.html`
-- `http://localhost:3000/drivers.html`
-- `http://localhost:3000/trips.html`
+This means Next.js is not installed in `node_modules` for your current checkout.
 
-## Validation Logic
+Run this clean reinstall sequence from the project root:
 
-When creating a trip (`POST /createTrip`):
+```bash
+rm -rf node_modules package-lock.json
+npm install
+npm run dev
+```
 
-1. The server checks if the selected vehicle exists.
-   - If not: `Error: Vehicle Not Found!`
-2. The server checks if the selected driver exists.
-   - If not: `Error: Driver Not Found!`
+### Windows PowerShell equivalent
 
-3. The server checks if vehicle is already in use.
-   - If yes: `Error: Vehicle Already In Use!`
-4. The server compares `cargo_weight` with `vehicle.max_capacity`.
-   - If cargo is larger: `Error: Over Capacity!`
-5. The server compares today’s date with `driver.license_expiry`.
-   - If expired: `Error: License Expired!`
-6. If all checks pass:
-   - Trip is inserted into the `trips` table
-   - Vehicle status becomes `In Use`
-   - Operational cost is calculated and stored
-   - Response: `Trip Created Successfully`
+```powershell
+Remove-Item -Recurse -Force node_modules
+Remove-Item -Force package-lock.json -ErrorAction SilentlyContinue
+npm install
+npm run dev
+```
 
-## Future Scope
+## Scripts
 
-- GPS integration
-- AI-based route optimization
-- Predictive maintenance alerts
-
+- `npm run dev` - Next.js development server
+- `npm run build` - production build
+- `npm run start` - run production build
+- `npm run lint` - lint app
+- `npm run legacy:start` - run old FleetFlow Express server (legacy file kept for reference)
